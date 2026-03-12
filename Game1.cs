@@ -43,9 +43,13 @@ namespace prac
             Texture2D playerTexture = Content.Load<Texture2D>("player1");
             Texture2D enemyTexture = Content.Load<Texture2D>("enemy1");
 
+            sprites.Add(new Sprite(enemyTexture, new Vector2(500, 100)));
             sprites.Add(new Sprite(enemyTexture, new Vector2(300, 100)));
+            sprites.Add(new Sprite(enemyTexture, new Vector2(100, 100)));
 
-            player = new Player(playerTexture, new Vector2(300, 300));
+            player = new Player(playerTexture, new Vector2(300, 300), sprites);
+
+            sprites.Add(player);
 
         }
 
@@ -61,7 +65,6 @@ namespace prac
             {
                 sprite.Update(gameTime);
             }
-            player.Update(gameTime, sprites);
 
             base.Update(gameTime);
         }
@@ -77,7 +80,6 @@ namespace prac
             {
                 sprite.Draw(_spriteBatch);
             }
-            player.Draw(_spriteBatch);
 
             _spriteBatch.End();
 

@@ -12,10 +12,15 @@ namespace prac
 {
     internal class Player : Sprite
     {
-        public Player(Texture2D texture, Vector2 position) : base(texture, position) { }
-
-        public void Update(GameTime gameTime, List<Sprite> collisionGroup)
+        public Player(Texture2D texture, Vector2 position, List<Sprite> collisionGroup) : base(texture, position)
         {
+            this.collisionGroup =  collisionGroup;
+        }
+
+        List<Sprite> collisionGroup;
+        public override void Update(GameTime gameTime)
+        {
+            base.Update(gameTime);
 
             float changeX = 0;
 
@@ -29,14 +34,13 @@ namespace prac
             }
             position.X += changeX;
 
-            foreach(var spirte in collisionGroup)
+            foreach (var sprite in collisionGroup)
             {
-                if (spirte.Rect.Intersects(Rect))
+                if (sprite != this && sprite.Rect.Intersects(Rect))
                 {
                     position.X -= changeX;
                 }
             }
-
 
             float changeY = 0;
 
@@ -50,18 +54,13 @@ namespace prac
             }
             position.Y += changeY;
 
-            foreach (var spirte in collisionGroup)
+            foreach (var sprite in collisionGroup)
             {
-                if (spirte.Rect.Intersects(Rect))
+                if (sprite != this && sprite.Rect.Intersects(Rect))
                 {
                     position.Y -= changeY;
                 }
             }
-        }
-
-        public override void Update(GameTime gameTime)
-        {
-            base.Update(gameTime);
         }
     }
 }
